@@ -34,7 +34,7 @@ def load_and_preprocess(input_path: str, output_path: str) -> pd.DataFrame:
     cleaned = pivoted.dropna(subset=TARGET_MEASURES).copy()
     cleaned.columns.name = None
 
-    # 4. 가공된 입력 데이터 저장 (보고서 및 GitHub 제출용)
+    # 4. 가공된 입력 데이터 저장
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     cleaned.to_csv(output_path, index=False, encoding="utf-8-sig")
     print(f"[2/3] 전처리 및 피벗 완료: 유효 병원 {len(cleaned):,}개 -> '{output_path}' 저장됨")
